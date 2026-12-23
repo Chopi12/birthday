@@ -1,0 +1,345 @@
+@import "normalize.css";
+@import "fonts.css";
+
+
+:root {
+  --color-dark: #1c1c1c;
+  --color-dark-alt: #0e0e0e;
+  --color-light: #eaeaea;
+  --color-yellow: #ffb300;
+
+  --font-body: "Soledago", sans;
+  --font-body-alt: "RuslanDisplay", sans;
+  --font-edu-bold: "EduVICWANTHand-Bold", sans;
+  --font-edu-reg: "EduVICWANTHand-Regular", sans;
+
+  --container-width: 1280px;
+  --container-padding-x: 12px;
+}
+
+.animation__container * {
+  animation-name: fade-in;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+
+  view-timeline-name: --fade-in;
+  animation-timeline: --fade-in;
+  animation-range: -5% 30%;
+}
+
+*:nth-child(2n) {
+  animation-name: fade-in-alt;
+}
+
+body {
+  font-family: var(--font-body-alt);
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  overflow-x: hidden;
+}
+
+.title {
+  font-size: 6vw;
+
+  text-align: center;
+}
+
+.container {
+  max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+  padding-inline: var(--container-padding-x);
+  margin-inline: auto;
+  min-height: 100dvh;
+}
+
+.header {
+  background-color: var(--color-dark-alt);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-block: var(--container-padding-x);
+}
+
+.header__icon {
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.header__icon:last-child {
+  transform: scaleX(-1);
+}
+
+.icon-swag {
+  width: auto;
+  height: 100%;
+}
+
+.header__text {
+  font-family: var(--font-body);
+  font-size: clamp(28px, 2.78vw, 40px);
+  letter-spacing: 8%;
+  text-align: center;
+  color: var(--color-yellow);
+}
+
+.hero__contain {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  row-gap: 24px;
+}
+
+.hero__title {
+  text-align: center;
+}
+
+.hero__subtitle {
+  color: var(--color-yellow);
+  font-size: 4vw;
+}
+
+.hero__image {
+  width: 30%;
+  height: auto;
+}
+
+.image-valera {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 16px var(--color-light));
+}
+
+.stages {
+  background-color: var(--color-dark-alt);
+}
+
+.stages__contain {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: 24px;
+
+  padding-block: 24px;
+}
+
+.stages__modal {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  row-gap: 24px;
+
+  padding-inline: 60px;
+}
+
+.stages__point {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stages__point:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-yellow);
+}
+
+.stage {
+  background-color: var(--color-yellow);
+  height: 10px;
+  width: 2px;
+}
+
+.image__stage {
+  height: 250px;
+  width: 250px;
+
+  background: url("../images/stages-images/baby18.png") no-repeat center/contain;
+  transform: translateX(-50%);
+
+  view-timeline-name: --switch-images;
+  animation-timeline: --switch-images;
+  animation-range: 30% 80%;
+  animation-name: image-switch, image-move;
+  animation-timing-function: step-end, linear;
+  animation-fill-mode: both;
+
+  filter: drop-shadow(0 0 12px var(--color-light));
+}
+
+.stages__text-bottom {
+  text-align: center;
+  font-family: var(--font-edu-bold);
+}
+
+.congratulation__container {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  row-gap: 36px;
+}
+
+.congratulation__title {
+  color: var(--color-yellow);
+}
+
+.congratulation__slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.congratulation__slider-text {
+  font-size: 5vw;
+  text-align: center;
+  padding-inline: calc(var(--container-padding-x) * 4);
+
+  font-family: var(--font-body);
+}
+
+.slider__buttons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider__button {
+  width: clamp(24px, 3.9vw, 56px);
+  height: clamp(24px, 3.9vw, 56px);
+  border: 1px solid var(--color-light);
+  border-radius: 4px;
+
+  background-color: transparent;
+
+  position: relative;
+
+  color: var(--color-light);
+  transition: all 0.2s ease;
+}
+
+.slider__button:hover {
+  border: 1px solid yellowgreen;
+}
+
+.slider__button::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.slider__button:hover::before {
+  color: var(--color-yellow);
+  border-bottom: 1px solid yellowgreen;
+}
+
+.slider__button-left::before {
+  content: "←";
+}
+
+.slider__button-right::before {
+  content: "→";
+}
+
+.final {
+  background-color: var(--color-dark-alt);
+}
+
+.final__contain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  row-gap: 10vw;
+
+}
+
+.center {
+  text-align: center;
+}
+
+.final__text {
+  font-size: 24px;
+}
+
+@keyframes image-move {
+  from { translate: 0 0; }
+  to   { translate: calc(100vw - 120px) 0; } /* длина линии: ширина экрана минус padding-inline 60px * 2 */
+}
+
+@keyframes image-switch {
+  0%       { background-image: url("../images/stages-images/baby1.png"); }
+  5.556%   { background-image: url("../images/stages-images/baby2.png"); }
+  11.111%  { background-image: url("../images/stages-images/baby3.png"); }
+  16.667%  { background-image: url("../images/stages-images/baby4.png"); }
+  22.222%  { background-image: url("../images/stages-images/baby5.png"); }
+  27.778%  { background-image: url("../images/stages-images/baby6.png"); }
+  33.333%  { background-image: url("../images/stages-images/baby7.png"); }
+  38.889%  { background-image: url("../images/stages-images/baby8.png"); }
+  44.444%  { background-image: url("../images/stages-images/baby9.png"); }
+  50%      { background-image: url("../images/stages-images/baby10.png"); }
+  55.556%  { background-image: url("../images/stages-images/baby11.png"); }
+  61.111%  { background-image: url("../images/stages-images/baby12.png"); }
+  66.667%  { background-image: url("../images/stages-images/baby13.png"); }
+  72.222%  { background-image: url("../images/stages-images/baby14.png"); }
+  77.778%  { background-image: url("../images/stages-images/baby15.png"); }
+  83.333%  { background-image: url("../images/stages-images/baby16.png"); }
+  88.889%  { background-image: url("../images/stages-images/baby17.png"); }
+  94.444%  { background-image: url("../images/stages-images/baby18.png"); }
+}
+
+@keyframes height-mode {
+  to {
+    height: clamp(20px, 6vw, 50px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    translate: -50vw;
+  }
+}
+
+@keyframes fade-in-alt {
+  from {
+    translate: 50vw;
+  }
+}
+
+
+@media (width < 868px) {
+  .header {
+    background: var(--color-dark-alt) url("../images/Swag.gif") no-repeat center/cover;
+  }
+
+  .header__container {
+    justify-content: center;
+    backdrop-filter: brightness(0.4) blur(6px);
+  }
+
+  .header__text {
+    font-size: 6vw;
+  }
+
+  .header__icon {
+    display: none;
+  }
+
+  .hero__image {
+    width: 60%;
+  }
+}

@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Soledago';
+  src: url('../fonts/Soledago.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'RuslanDisplay';
+  src: url('../fonts/RuslanDisplay.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EduVICWANTHand-Bold';
+  src: url('../fonts/EduVICWANTHand-Bold.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EduVICWANTHand-Regular';
+  src: url('../fonts/EduVICWANTHand-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
